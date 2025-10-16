@@ -1,0 +1,209 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+:root{
+    --background-color: linear-gradient(100deg, rgb(74, 74, 204), rgb(109, 201, 48));
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background: var(--background-color);
+    display: flex;
+    justify-content: center;
+    font-size: 20px;
+}
+
+#outer{
+    width: 90%;
+    display: grid;
+    grid-template-rows: 50px 500px 100px;
+    height: 100%;
+    row-gap: 10px;
+    position: relative;
+    /* border : solid yellow 1px; */
+}
+
+
+#h1-container{
+    /* border : solid brown 1px; */
+}
+
+h1{
+    text-align: center;
+}
+
+
+#container{
+    /* border : solid 3px green; */
+    display: grid;
+    /* this is a horizontal grid */
+    margin-left: 30px;
+    width: 95%;
+    grid-template-columns: 70% 25%;
+    column-gap: 5%;
+}
+
+
+#item-display{
+    /* it will contain rows in its own */
+    width: 100%;
+    display: grid;
+    grid-template-rows: repeat(5, 100px); /* fixed invalid syntax */
+    row-gap: 10px; 
+    /* border : solid blue 1px; */
+    /* so that all 5 rows will have equal height and same width */
+}
+
+.vending-row{
+    /* height : 100%; removed to prevent collapse */
+    /* border : solid black 1px; */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* responsive columns */
+    gap: 10px; /* spacing between drinks */
+}
+
+/* the drinks and images inside each row */
+.div-containing-drinks{
+    width: 100%; /* let grid control width */
+    height: 100%;
+    /* border : solid black 1px; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-displayed{
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    background: transparent;
+}
+
+
+
+#payment-info-displayer{
+    display: grid;
+    grid-template-rows: 200px 50px 200px;
+    row-gap: 20px;
+}
+
+
+
+
+#info-display , #payment-display{
+    /* border : solid black 1px; */
+    width: 100%;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    
+}
+
+
+#INfo-from-inner-side{
+    /* border : solid yellowgreen 3px; */
+}
+
+/* styling the form */
+#question-acceptor{
+    width: 100%;
+}
+
+
+#question-displayer{
+    height: 25px;
+    width: 96%;
+    margin-left: 3px;
+    font-size: medium;
+    margin-bottom: 5px;
+}
+
+.num-container{
+    display: flex;
+    justify-content: center;
+    margin-top: 3px;
+}
+
+.num-btn , #exit-btn{
+    width: 40px;
+    height: 40px;
+
+}
+
+marquee{
+    /* for when we are out of stock */
+    width: 100%;
+}
+
+
+/* to make the page responsive */
+@media(max-width : 750px){
+    #container{
+        margin-left: 10px;
+        width: 70%;
+    }
+
+    #item-display{
+        row-gap: 5px;
+        grid-template-rows: repeat(5, 80px); /* shrink rows on small screens */
+    }
+
+    .div-containing-drinks{
+        /* keeps grid cells flexible */
+        width: 100%;
+    }
+
+    .image-displayed{
+        width: 80%;
+        height: 80%;
+    }
+
+    #payment-info-displayer{
+        row-gap: 10px;
+    }
+
+    #question-displayer{
+        height: 25px;
+        width : 200px;
+    }
+
+    .num-btn , #exit-btn{
+        width: 35px;
+        height: 35px;
+    }
+
+    .vending-row{
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); /* responsive columns */
+        gap: 5px;
+    }
+
+}
+
+#sprite{
+    color : green;
+}
+
+#pepsi{
+    color : rgb(2, 2, 54)
+}
+
+#mirinda{
+    color : orange
+}
+
+#fanta{
+    color : orangered
+}
+
+#coca{
+    color : red
+}
+
+
+
+/* .ipc{
+    display: inline;
+} */
